@@ -1,0 +1,1488 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UFO Retreat — Magazine Catalog</title>
+  <style>
+    :root {
+      --paper: #eee6d7;
+      --paper-warm: #f8f1e6;
+      --paper-cool: #e8e4dc;
+      --ink: #17130d;
+      --muted: #6f675b;
+      --dark: #0d0d0c;
+      --charcoal: #151411;
+      --line: rgba(23, 19, 13, .15);
+      --gold: #b9914b;
+      --gold-bright: #e1c47c;
+      --green: #738964;
+      --blue: #7893a0;
+      --red: #a96758;
+      --shadow: 0 34px 110px rgba(0, 0, 0, .42);
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif;
+      --mono: "SF Mono", Menlo, Consolas, monospace;
+      --page-pad-x: clamp(38px, 5.1vw, 86px);
+      --page-pad-y: clamp(34px, 4.6vw, 78px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: #070706;
+      color: var(--ink);
+      font-family: var(--sans);
+      letter-spacing: 0;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    .magazine-scroll {
+      position: relative;
+      min-height: 100vh;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.035), transparent 13%, transparent 87%, rgba(255,255,255,.03)),
+        radial-gradient(circle at 80% 12%, rgba(185, 145, 75, .18), transparent 24vw),
+        radial-gradient(circle at 12% 88%, rgba(115, 137, 100, .12), transparent 23vw),
+        #070706;
+    }
+
+    .magazine-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      perspective: 2400px;
+      padding: 0;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      z-index: 5;
+      background-image:
+        linear-gradient(115deg, transparent 0 46%, rgba(255, 255, 255, .035) 48%, transparent 52% 100%),
+        repeating-radial-gradient(circle at 20% 20%, rgba(255,255,255,.08) 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px);
+      mix-blend-mode: overlay;
+    }
+
+    .book-wrap {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      transform-style: preserve-3d;
+      background: #0b0a08;
+    }
+
+    #book {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 0;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: var(--paper);
+    }
+
+    .page {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      background: var(--paper);
+      padding: var(--page-pad-y) var(--page-pad-x);
+      isolation: isolate;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.42), transparent 34%),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.018) 0 1px, transparent 1px 7px),
+        repeating-linear-gradient(0deg, rgba(0,0,0,.014) 0 1px, transparent 1px 5px);
+      opacity: .72;
+    }
+
+    .page > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .left-page {
+      border-right: 1px solid rgba(0, 0, 0, .2);
+      box-shadow: inset -18px 0 34px rgba(0, 0, 0, .08);
+    }
+
+    .right-page {
+      border-left: 1px solid rgba(255, 255, 255, .54);
+      box-shadow: inset 18px 0 34px rgba(255, 255, 255, .1);
+    }
+
+    .dark-page {
+      color: #f7efe3;
+      background:
+        linear-gradient(140deg, rgba(225,196,124,.09), transparent 26%),
+        radial-gradient(circle at 86% 8%, rgba(255,255,255,.07), transparent 30%),
+        #11100d;
+    }
+
+    .cream-page {
+      background:
+        linear-gradient(155deg, rgba(255,255,255,.78), transparent 34%),
+        radial-gradient(circle at 18% 10%, rgba(185,145,75,.13), transparent 28%),
+        var(--paper-warm);
+    }
+
+    .image-page {
+      padding: 0;
+      background: #111;
+      color: #fff;
+    }
+
+    .image-page::before {
+      display: none;
+    }
+
+    .center-shadow {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(50% - 2px);
+      width: 34px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 20;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.34), rgba(0,0,0,.09) 43%, rgba(255,255,255,.16) 50%, rgba(0,0,0,.18) 58%, rgba(0,0,0,.32));
+      opacity: .66;
+    }
+
+    #turningLayer {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 50%;
+      height: 100%;
+      z-index: 40;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      filter: drop-shadow(-34px 22px 48px rgba(0, 0, 0, .42));
+      display: none;
+      will-change: transform;
+    }
+
+    #turnFrontSheet,
+    #turnBackSheet {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      backface-visibility: hidden;
+      background: var(--paper);
+      border-left: 1px solid rgba(255, 255, 255, .55);
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.16),
+        inset -16px 0 32px rgba(0,0,0,.08);
+    }
+
+    #turnBackSheet {
+      border-left: 0;
+      border-right: 1px solid rgba(0, 0, 0, .14);
+    }
+
+    #turningLayer.turn-front {
+      left: 50%;
+      transform-origin: left center;
+      filter: drop-shadow(-34px 22px 52px rgba(0, 0, 0, .44));
+    }
+
+    #turningLayer.turn-back {
+      left: 0;
+      transform-origin: right center;
+      filter: drop-shadow(34px 22px 52px rgba(0, 0, 0, .38));
+    }
+
+    #turningLayer.turn-front #turnBackSheet,
+    #turningLayer.turn-back #turnFrontSheet {
+      display: none;
+    }
+
+    #turningLayer.turn-front #turnFrontSheet,
+    #turningLayer.turn-back #turnBackSheet {
+      display: block;
+    }
+
+    #turnFrontSheet > .page,
+    #turnBackSheet > .page {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    #turningLayer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.36), transparent 12%, transparent 74%, rgba(0,0,0,.5)),
+        radial-gradient(120% 80% at 0 50%, rgba(255,255,255,.36), transparent 28%);
+      mix-blend-mode: overlay;
+    }
+
+    #turningLayer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--fold-left, -14px);
+      width: 48px;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(0,0,0,.42), rgba(255,255,255,.22), transparent);
+      opacity: var(--fold-light, .45);
+    }
+
+    #pageLibrary {
+      display: none;
+    }
+
+    .media {
+      position: relative;
+      overflow: hidden;
+      background: rgba(0, 0, 0, .055);
+      border: 1px solid rgba(0, 0, 0, .13);
+      box-shadow: 0 18px 50px rgba(0,0,0,.12);
+    }
+
+    .dark-page .media {
+      border-color: rgba(255, 255, 255, .14);
+      background: rgba(255, 255, 255, .05);
+      box-shadow: 0 22px 58px rgba(0,0,0,.28);
+    }
+
+    .media img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .media.cover img {
+      object-fit: cover;
+    }
+
+    .caption {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: clamp(10px, .84vw, 13px);
+      line-height: 1.45;
+    }
+
+    .dark-page .caption {
+      color: rgba(245, 239, 229, .62);
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: clamp(9px, .72vw, 11px);
+      font-weight: 700;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-bottom: clamp(18px, 2vw, 30px);
+      letter-spacing: .14em;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(62px, 8vw, 142px);
+      line-height: .82;
+      font-weight: 500;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.2vw, 60px);
+      line-height: .98;
+      font-weight: 500;
+    }
+
+    h3 {
+      font-family: var(--serif);
+      font-size: clamp(17px, 1.55vw, 28px);
+      line-height: 1.08;
+      font-weight: 500;
+    }
+
+    p,
+    li {
+      font-size: clamp(13px, .98vw, 17px);
+      line-height: 1.52;
+    }
+
+    .lead {
+      font-family: var(--serif);
+      font-size: clamp(18px, 1.7vw, 28px);
+      line-height: 1.22;
+      color: inherit;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .dark-page .muted {
+      color: rgba(245, 239, 229, .68);
+    }
+
+    .page-number {
+      position: absolute;
+      right: clamp(20px, 2.5vw, 42px);
+      bottom: clamp(18px, 2vw, 34px);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: rgba(0,0,0,.38);
+      letter-spacing: .16em;
+    }
+
+    .dark-page .page-number,
+    .image-page .page-number {
+      color: rgba(255,255,255,.48);
+    }
+
+    .brand-line {
+      position: absolute;
+      left: clamp(24px, 3vw, 58px);
+      bottom: clamp(18px, 2vw, 34px);
+      font-family: var(--mono);
+      font-size: 10px;
+      color: rgba(255,255,255,.48);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+    }
+
+    .cover-hero {
+      position: absolute;
+      inset: 0;
+    }
+
+    .cover-hero img {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      filter: saturate(.92) contrast(1.08);
+    }
+
+    .cover-copy {
+      position: absolute;
+      inset: 0 42% 0 0;
+      padding: clamp(34px, 5vw, 80px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.48) 62%, transparent),
+        linear-gradient(0deg, rgba(0,0,0,.18), transparent 46%);
+    }
+
+    .cover-copy h1,
+    .cover-copy p {
+      color: #fff7e8;
+      text-shadow: 0 18px 52px rgba(0,0,0,.5);
+    }
+
+    .cover-copy .subtitle {
+      margin-top: 20px;
+      color: var(--gold-bright);
+      font-family: var(--serif);
+      font-size: clamp(19px, 1.7vw, 30px);
+    }
+
+    .cover-copy .intro {
+      width: min(470px, 88%);
+      margin-top: clamp(34px, 5vw, 64px);
+      color: rgba(255, 247, 232, .78);
+    }
+
+    .cover-mark {
+      position: absolute;
+      top: clamp(26px, 3vw, 48px);
+      left: clamp(28px, 4vw, 72px);
+      right: clamp(28px, 4vw, 72px);
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      color: rgba(255,247,232,.7);
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+    }
+
+    .editorial-rule {
+      width: min(220px, 45%);
+      height: 1px;
+      margin: clamp(24px, 3.5vw, 46px) 0;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .folio-tag {
+      position: absolute;
+      top: clamp(24px, 3vw, 46px);
+      right: clamp(28px, 3.5vw, 58px);
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: rgba(0,0,0,.42);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .dark-page .folio-tag,
+    .image-page .folio-tag {
+      color: rgba(255,255,255,.42);
+    }
+
+    .toc-list {
+      display: grid;
+      gap: 10px;
+      margin-top: clamp(30px, 4vw, 58px);
+    }
+
+    .toc-item {
+      display: grid;
+      grid-template-columns: clamp(42px, 5vw, 68px) 1fr;
+      gap: 18px;
+      padding: clamp(12px, 1.35vw, 18px) 0;
+      border-top: 1px solid rgba(255,255,255,.14);
+    }
+
+    .toc-index {
+      font-family: var(--mono);
+      color: var(--gold-bright);
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .split-grid {
+      height: 100%;
+      display: grid;
+      gap: clamp(20px, 2vw, 34px);
+    }
+
+    .two-rows {
+      grid-template-rows: 1fr auto;
+    }
+
+    .product-specs {
+      display: grid;
+      gap: 0;
+      margin-top: clamp(28px, 4vw, 58px);
+      border-bottom: 1px solid rgba(0,0,0,.12);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: minmax(92px, 31%) 1fr;
+      gap: 18px;
+      padding: clamp(10px, 1.15vw, 16px) 0;
+      border-top: 1px solid rgba(0,0,0,.13);
+    }
+
+    .spec-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .spec-value {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(17px, 1.7vw, 28px);
+      line-height: 1.1;
+    }
+
+    .dark-page .spec-row {
+      border-color: rgba(255,255,255,.14);
+    }
+
+    .dark-page .product-specs {
+      border-bottom-color: rgba(255,255,255,.14);
+    }
+
+    .dark-page .spec-label {
+      color: rgba(245,239,229,.48);
+    }
+
+    .bullet-list {
+      display: grid;
+      gap: clamp(12px, 1.3vw, 18px);
+      padding: 0;
+      margin: clamp(28px, 4vw, 54px) 0 0;
+      list-style: none;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .78em;
+      width: 13px;
+      height: 1px;
+      border-radius: 0;
+      background: var(--gold-bright);
+    }
+
+    .image-stack {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 18px;
+      height: 100%;
+    }
+
+    .full-media {
+      height: 100%;
+      min-height: 0;
+    }
+
+    .module-caption-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: clamp(22px, 3vw, 42px);
+    }
+
+    .mini-card {
+      padding: clamp(13px, 1.35vw, 18px);
+      border: 1px solid rgba(0,0,0,.12);
+      background: rgba(255,255,255,.28);
+      min-height: 94px;
+    }
+
+    .dark-page .mini-card {
+      border-color: rgba(255,255,255,.14);
+      background: rgba(255,255,255,.045);
+    }
+
+    .mini-card strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-family: var(--mono);
+      font-size: clamp(10px, .86vw, 12px);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .mini-card span {
+      color: var(--muted);
+      font-size: clamp(10px, .86vw, 12px);
+      line-height: 1.3;
+    }
+
+    .dark-page .mini-card span {
+      color: rgba(245,239,229,.58);
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: clamp(28px, 4vw, 56px);
+    }
+
+    .scenario {
+      padding: clamp(18px, 2vw, 26px);
+      min-height: 210px;
+      border: 1px solid rgba(255,255,255,.15);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.028)),
+        rgba(255,255,255,.03);
+      border-top: 4px solid var(--accent);
+    }
+
+    .scenario strong {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(19px, 1.8vw, 30px);
+      margin-bottom: clamp(26px, 4vw, 46px);
+    }
+
+    .scenario dl {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+    }
+
+    .scenario div {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: 10px;
+    }
+
+    .scenario dt {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: rgba(245,239,229,.52);
+      text-transform: uppercase;
+    }
+
+    .scenario dd {
+      margin: 0;
+      font-weight: 800;
+      color: var(--accent);
+      font-family: var(--serif);
+      font-size: clamp(15px, 1.2vw, 20px);
+    }
+
+    .capex-table {
+      margin-top: clamp(24px, 3vw, 42px);
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.035);
+    }
+
+    .capex-row {
+      display: grid;
+      grid-template-columns: 1.55fr repeat(3, .65fr);
+      border-top: 1px solid rgba(255,255,255,.12);
+      min-height: 32px;
+      align-items: center;
+      font-size: clamp(9px, .78vw, 12px);
+    }
+
+    .capex-row:first-child {
+      border-top: 0;
+      color: var(--gold);
+      font-family: var(--mono);
+      font-weight: 700;
+      background: rgba(255,255,255,.055);
+    }
+
+    .capex-row:last-child {
+      background: rgba(200,164,95,.17);
+      font-weight: 800;
+    }
+
+    .capex-row span {
+      padding: clamp(7px, .78vw, 11px) clamp(8px, .9vw, 12px);
+      border-left: 1px solid rgba(255,255,255,.1);
+    }
+
+    .capex-row span:first-child {
+      border-left: 0;
+      font-weight: 700;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: clamp(14px, 1.6vw, 22px);
+      height: calc(100% - 72px);
+      margin-top: 26px;
+    }
+
+    .tech-card {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .tech-card .media {
+      min-height: 0;
+    }
+
+    .phase-line {
+      margin-top: clamp(42px, 6vw, 92px);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(16px, 2vw, 28px);
+      align-items: start;
+    }
+
+    .phase-step {
+      position: relative;
+      padding-top: clamp(80px, 8vw, 110px);
+      text-align: center;
+    }
+
+    .phase-step::before {
+      content: attr(data-step);
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: clamp(58px, 5.6vw, 76px);
+      height: clamp(58px, 5.6vw, 76px);
+      transform: translateX(-50%);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: clamp(21px, 2vw, 28px);
+      font-weight: 800;
+    }
+
+    .phase-step:first-child::before {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 14px;
+      margin-top: clamp(24px, 3vw, 42px);
+    }
+
+    .risk-grid span {
+      padding: clamp(11px, 1vw, 15px) clamp(12px, 1.2vw, 18px);
+      border: 1px solid rgba(255,255,255,.14);
+      color: rgba(245,239,229,.84);
+      font-size: clamp(10px, .82vw, 13px);
+      line-height: 1.34;
+      background: rgba(255,255,255,.025);
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: clamp(30px, 4vw, 58px);
+      border: 1px solid rgba(0,0,0,.12);
+      background: rgba(0,0,0,.12);
+    }
+
+    .stat-strip div {
+      padding: clamp(16px, 1.8vw, 24px);
+      background: rgba(255,255,255,.4);
+    }
+
+    .dark-page .stat-strip {
+      border-color: rgba(255,255,255,.14);
+      background: rgba(255,255,255,.14);
+    }
+
+    .dark-page .stat-strip div {
+      background: rgba(255,255,255,.045);
+    }
+
+    .stat-strip strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 48px);
+      line-height: .94;
+      font-weight: 500;
+      color: var(--gold-bright);
+    }
+
+    .stat-strip span {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: clamp(10px, .84vw, 13px);
+      line-height: 1.35;
+    }
+
+    .dark-page .stat-strip span {
+      color: rgba(245,239,229,.62);
+    }
+
+    .duo-media {
+      display: grid;
+      grid-template-columns: 1fr .82fr;
+      gap: clamp(14px, 1.7vw, 24px);
+      height: 100%;
+      min-height: 0;
+    }
+
+    .duo-media .media:first-child {
+      min-height: 0;
+    }
+
+    .duo-media aside {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .image-caption-bar {
+      position: absolute;
+      left: clamp(26px, 3vw, 48px);
+      right: clamp(26px, 3vw, 48px);
+      bottom: clamp(24px, 3vw, 46px);
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      color: rgba(255,255,255,.78);
+      font-family: var(--mono);
+      font-size: clamp(9px, .7vw, 11px);
+      line-height: 1.4;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      text-shadow: 0 12px 28px rgba(0,0,0,.72);
+    }
+
+    .image-page::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.22), transparent 26%, transparent 68%, rgba(0,0,0,.56)),
+        linear-gradient(90deg, rgba(0,0,0,.18), transparent 28%, transparent 72%, rgba(0,0,0,.16));
+    }
+
+    .image-page .page-number,
+    .image-page .brand-line,
+    .image-page .cover-copy,
+    .image-page .cover-mark {
+      z-index: 3;
+    }
+
+    .progress-ui {
+      position: fixed;
+      z-index: 60;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      width: min(520px, 70vw);
+      pointer-events: none;
+      color: rgba(255,255,255,.58);
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+    }
+
+    .progress-track {
+      height: 2px;
+      background: rgba(255,255,255,.18);
+      margin-top: 8px;
+    }
+
+    #progressBar {
+      height: 100%;
+      width: 0;
+      background: var(--gold);
+      box-shadow: 0 0 18px rgba(200,164,95,.6);
+    }
+
+    @media (max-width: 820px) {
+      .magazine-stage {
+        padding: 0;
+      }
+
+      .book-wrap {
+        width: 100vw;
+        height: 100vh;
+        aspect-ratio: auto;
+        max-height: none;
+      }
+
+      #book {
+        grid-template-columns: 1fr;
+      }
+
+      .right-page,
+      #turningLayer,
+      .center-shadow {
+        display: none !important;
+      }
+
+      .left-page {
+        border: 0;
+      }
+
+      .page {
+        padding: 30px 26px;
+      }
+
+      .cover-copy {
+        inset: 0;
+      }
+
+      h1 {
+        font-size: clamp(54px, 17vw, 92px);
+      }
+
+      h2 {
+        font-size: clamp(30px, 9vw, 48px);
+      }
+
+      .cover-copy .intro {
+        width: min(420px, 92%);
+      }
+
+      .scenario-grid,
+      .phase-line,
+      .module-caption-grid,
+      .tech-grid,
+      .risk-grid,
+      .stat-strip,
+      .duo-media {
+        grid-template-columns: 1fr;
+      }
+
+      .tech-grid {
+        height: auto;
+        grid-template-rows: none;
+      }
+
+      .capex-row {
+        grid-template-columns: 1.2fr repeat(3, .58fr);
+      }
+
+      .progress-ui {
+        width: min(420px, 82vw);
+        bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="magazine-scroll" id="magazineScroll">
+    <section class="magazine-stage">
+      <div class="book-wrap" id="bookWrap">
+        <div id="book" aria-live="polite"></div>
+        <div id="turningLayer" aria-hidden="true">
+          <div id="turnFrontSheet"></div>
+          <div id="turnBackSheet"></div>
+        </div>
+        <div class="center-shadow"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="pageLibrary" aria-hidden="true"></div>
+  <div class="grain"></div>
+  <div class="progress-ui">
+    <span id="progressLabel">UFO RETREAT · 01</span>
+    <div class="progress-track"><div id="progressBar"></div></div>
+  </div>
+
+  <script>
+    const project = {
+      title: "UFO Retreat",
+      year: "2026",
+      place: "Hawaii, O’ahu",
+      tagline: "Автономная база отдыха будущего",
+      images: {
+        hero: "assets/hero/m5-hero-hawaii.png",
+        interiorDay: "assets/m5/interior-m5.png",
+        interiorNight: "assets/m5/interior-m5-2.png",
+        m5Sheet: "assets/m5/m5-capsule.png",
+        m5Module: "assets/m5/module-system-m5.png",
+        hydropanelsField: "assets/hydropanels/hydropanels-1.png",
+        hydropanelTech: "assets/hydropanels/hydropanels-5.png",
+        hydropanelRooftop: "assets/hydropanels/hydropanels-6.png",
+        awg1000: "assets/awg/awg-1000-watercube.png",
+        awg100: "assets/awg/awg-100-watercube.png",
+        awgMarket1000: "assets/awg/awg-1000l.png",
+        awgMarket250: "assets/awg/awg-250l.png"
+      },
+      capex: [
+        ["Блок", "Lean MVP", "Base", "Upper"],
+        ["4 капсулы M5", "$95k", "$95k", "$95k"],
+        ["Логистика + порт", "$49k", "$70k", "$98k"],
+        ["Фундаменты, кран, установка", "$35k", "$55k", "$75k"],
+        ["Земля", "$125k", "$165k", "$225k"],
+        ["Solar + batteries", "$35k", "$55k", "$80k"],
+        ["Water + AWG + septic", "$43k", "$70k", "$115k"],
+        ["Permits, legal, engineering", "$20k", "$35k", "$60k"],
+        ["Furniture, decks, launch, contingency", "$68k", "$110k", "$170k"],
+        ["Итого", "$470k", "$655k", "$918k"]
+      ],
+      revenue: [
+        { name: "Conservative", adr: "$225", occupancy: "40%", gross: "$131,400", color: "var(--red)" },
+        { name: "Base", adr: "$325", occupancy: "55%", gross: "$260,975", color: "var(--gold)" },
+        { name: "Premium", adr: "$450", occupancy: "65%", gross: "$427,050", color: "var(--green)" }
+      ]
+    };
+
+    const spreads = [
+      {
+        left: coverPage(),
+        right: page("dark-page", `
+          <div class="folio-tag">Opening Profile</div>
+          <div class="kicker">Profile</div>
+          <h2>Это не отель и не обычный Airbnb. Это опыт жизни в автономной капсуле будущего.</h2>
+          <div class="editorial-rule"></div>
+          <p class="lead muted">Пилотный комплекс из 4 футуристичных M5 capsule houses на Hawaii / O’ahu: солнце, вода из воздуха и дождя, Starlink, океан и ощущение жизни на другой планете.</p>
+          <div class="stat-strip">
+            <div><strong>4</strong><span>капсулы M5</span></div>
+            <div><strong>10-20</strong><span>соток под пилотный участок</span></div>
+            <div><strong>O’ahu</strong><span>приоритетная зона Hawaii</span></div>
+          </div>
+          <div class="toc-list">
+            ${toc("01", "Experience", "Компактный premium stay без классического ресепшена.")}
+            ${toc("02", "Product", "M5 Modular Capsule House и конструктивная логика.")}
+            ${toc("03", "Autonomy", "Solar, water, Starlink, AWG и Hydropanels.")}
+            ${toc("04", "Economics", "CAPEX, revenue scenarios и payback logic.")}
+          </div>
+          ${num("02")}
+        `)
+      },
+      {
+        left: imagePage(project.images.interiorDay, "Реальные supplier-фото интерьера M5: кровать, lounge, панорамное остекление, рабочая зона.", "cover"),
+        right: page("dark-page", `
+          <div class="folio-tag">Guest Experience</div>
+          <div class="kicker">Guest Experience</div>
+          <h2>Solar power. Water from air and rain. Starlink. Ocean view. Capsule living.</h2>
+          <ul class="bullet-list">
+            <li>Полноценная кровать, ванная, мини-кухня и lounge-зона</li>
+            <li>Рабочее место, Starlink, кондиционер и self check-in</li>
+            <li>Private deck, outdoor seating, вечерняя подсветка и premium bedding</li>
+            <li>Digital guide и welcome kit вместо классического ресепшена</li>
+          </ul>
+          <div class="media cover" style="height:28%; margin-top:clamp(28px,4vw,54px)"><img src="${src(project.images.interiorNight)}" alt="M5 night interior"></div>
+          <div class="caption">Supplier-фото M5. Финальная комплектация уточняется после запроса.</div>
+          ${num("04")}
+        `)
+      },
+      {
+        left: page("cream-page", `
+          <div class="folio-tag">Product Sheet</div>
+          <div class="kicker">Product</div>
+          <h2>M5 Modular Capsule House</h2>
+          <div class="editorial-rule"></div>
+          <p class="lead muted">Компактный объект с готовой визуальной идентичностью: капсула сама становится hero asset проекта.</p>
+          <div class="product-specs">
+            ${spec("Размер", "7560 x 3600 x 3200 мм")}
+            ${spec("Площадь", "27 м²")}
+            ${spec("Планировка", "1 bedroom / 1 bathroom")}
+            ${spec("Вместимость", "2-4 гостя")}
+            ${spec("Цена за 1", "$23,800")}
+            ${spec("4 капсулы", "$95,200")}
+          </div>
+          ${num("05")}
+        `),
+        right: page("cream-page", `
+          <div class="folio-tag">Supplier Evidence</div>
+          <div class="image-stack">
+            <div class="media full-media"><img src="${src(project.images.m5Sheet)}" alt="M5 product sheet"></div>
+            <div>
+              <h3>Реальный supplier sheet</h3>
+              <p class="caption">План, размеры, площадь, occupancy и визуальный вид M5. Важные цифры на сайте продублированы текстом, а не спрятаны внутри картинки.</p>
+            </div>
+          </div>
+          ${num("06")}
+        `)
+      },
+      {
+        left: page("dark-page", `
+          <div class="folio-tag">M5 System</div>
+          <div class="kicker">M5 System</div>
+          <h2>Модульная конструкция снижает ощущение “идеи на салфетке”.</h2>
+          <div class="editorial-rule"></div>
+          <p class="lead muted">У инвестора появляется proof object: видны оболочка, стекло, база, модули и заявленные эксплуатационные свойства.</p>
+          <ul class="bullet-list">
+            <li>Aluminum plate / top module / wall module</li>
+            <li>Double-layer hollow LOW-E glass</li>
+            <li>Hot dip galvanized steel / SPC flooring</li>
+            <li>Quick installation, waterproof, wind and earthquake resistance</li>
+          </ul>
+          ${num("07")}
+        `),
+        right: page("cream-page", `
+          <div class="folio-tag">Assembly Logic</div>
+          <div class="media" style="height:66%"><img src="${src(project.images.m5Module)}" alt="M5 module system"></div>
+          <div class="module-caption-grid">
+            ${mini("Envelope", "aluminum plate · wall module")}
+            ${mini("Glass", "double-layer LOW-E")}
+            ${mini("Base", "galvanized steel")}
+            ${mini("Claims", "quick install · waterproof")}
+          </div>
+          ${num("08")}
+        `)
+      },
+      {
+        left: page("dark-page", `
+          <div class="folio-tag">Location</div>
+          <div class="kicker">Location Focus</div>
+          <h2>Hawaii / O’ahu — зона для пилота с природой, приватностью и более реалистичной стоимостью земли.</h2>
+          <div class="product-specs">
+            ${spec("География", "Hawaii")}
+            ${spec("Приоритет", "O’ahu")}
+            ${spec("Участок", "10-20 соток под 4 капсулы")}
+            ${spec("Стратегия", "balanced view + legal safety")}
+          </div>
+          ${num("09")}
+        `),
+        right: page("cream-page", `
+          <div class="folio-tag">Land Strategy</div>
+          <div class="kicker">Land Strategy</div>
+          <h2>Покупка земли только после due diligence.</h2>
+          <ul class="bullet-list">
+            <li>zoning и short-term rental eligibility</li>
+            <li>road access, lava hazard, flood risk, уклон</li>
+            <li>septic feasibility, Starlink coverage, доставка и кран</li>
+            <li>insurance feasibility и требования Hawaii County</li>
+          </ul>
+          <div class="module-caption-grid" style="grid-template-columns:repeat(3,1fr)">
+            ${mini("Lean", "$70k-125k")}
+            ${mini("Base", "$150k-175k")}
+            ${mini("Upper", "до $225k")}
+          </div>
+          ${num("10")}
+        `)
+      },
+      {
+        left: imagePage(project.images.hydropanelsField, "Hydropanels как proof point автономной водной концепции.", "cover"),
+        right: page("dark-page", `
+          <div class="folio-tag">Autonomy Stack</div>
+          <div class="kicker">Autonomy Stack</div>
+          <h2>Автономность — не декор, а часть продукта и операционной устойчивости.</h2>
+          <div class="product-specs">
+            ${spec("Energy", "solar panels · batteries · inverter")}
+            ${spec("Connection", "Starlink · smart locks · monitoring")}
+            ${spec("Water", "rainwater · filtration · UV · AWG")}
+            ${spec("Wastewater", "septic / wastewater system")}
+            ${spec("Service", "storage · tools · backup systems")}
+          </div>
+          ${num("12")}
+        `)
+      },
+      {
+        left: page("dark-page", `
+          <div class="folio-tag">Water Tech</div>
+          <div class="kicker">Water Tech Options</div>
+          <h2>AWG и Hydropanels можно использовать как инженерный слой и как маркетинговый proof point.</h2>
+          <div class="editorial-rule"></div>
+          <p class="lead muted">Это не финальная спецификация, а shortlist технологий для supplier due diligence: стоимость, потребление, сервис, доставка, совместимость с Hawaii conditions.</p>
+          ${num("13")}
+        `),
+        right: page("cream-page", `
+          <div class="folio-tag">Technology Evidence</div>
+          <div class="tech-grid">
+            ${tech(project.images.hydropanelTech, "Hydropanels", "water vapor from air via solar-powered panels")}
+            ${tech(project.images.awg1000, "WaterCube 1000", "large-scale atmospheric water option")}
+            ${tech(project.images.awgMarket1000, "AWG quotes", "supplier / marketplace price evidence")}
+            ${tech(project.images.hydropanelRooftop, "Rooftop hydropanel", "compact install reference")}
+          </div>
+          ${num("14")}
+        `)
+      },
+      {
+        left: page("dark-page", `
+          <div class="folio-tag">Audience</div>
+          <div class="kicker">Guest Profile</div>
+          <h2>Целевая аудитория платит за приватное футуристичное проживание, которое хочется пережить и показать.</h2>
+          <div class="module-caption-grid" style="grid-template-columns:repeat(2,1fr); margin-top:clamp(36px,5vw,68px)">
+            ${mini("Digital nomads", "работа, интернет, автономность")}
+            ${mini("Couples", "privacy, view, premium compact stay")}
+            ${mini("Creators", "визуальный контент и необычная локация")}
+            ${mini("Premium tourists", "новый формат вместо стандартного resort")}
+          </div>
+          ${num("15")}
+        `),
+        right: page("dark-page", `
+          <div class="folio-tag">Operations</div>
+          <div class="kicker">Operating Model</div>
+          <h2>Hybrid model: стратегический контроль у команды проекта, ежедневная физическая операционка — у local partner.</h2>
+          <div class="module-caption-grid" style="grid-template-columns:repeat(2,1fr); margin-top:clamp(34px,5vw,62px)">
+            ${mini("Команда проекта", "бренд · закупка · pricing · marketing · investor control")}
+            ${mini("Local operations", "cleaning · inspection · maintenance · emergency contact")}
+          </div>
+          <ul class="bullet-list">
+            <li>Airbnb / Booking / listing management остается централизованным</li>
+            <li>Уборка, проверка и расходники закрываются локальным партнером</li>
+          </ul>
+          ${num("16")}
+        `)
+      },
+      {
+        left: page("dark-page", `
+          <div class="folio-tag">Capital Plan</div>
+          <div class="kicker">CAPEX</div>
+          <h2>Phase 1 можно приблизить к $500k только при дисциплине по земле и engineering scope.</h2>
+          <div class="capex-table">
+            ${project.capex.map(row => `<div class="capex-row">${row.map(cell => `<span>${cell}</span>`).join("")}</div>`).join("")}
+          </div>
+          ${num("17")}
+        `),
+        right: page("dark-page", `
+          <div class="folio-tag">Revenue Logic</div>
+          <div class="kicker">Revenue Scenarios</div>
+          <h2>Показываем диапазон реалистичных результатов, а не обещание доходности.</h2>
+          <div class="scenario-grid">
+            ${project.revenue.map(s => scenario(s)).join("")}
+          </div>
+          <p class="caption" style="margin-top:32px">Формула: ADR x 365 x occupancy x 4 капсулы.</p>
+          ${num("18")}
+        `)
+      },
+      {
+        left: page("dark-page", `
+          <div class="folio-tag">Roadmap</div>
+          <div class="kicker">Phases</div>
+          <h2>Сначала доказать спрос, затем усиливать ADR и масштабировать сеть.</h2>
+          <div class="phase-line">
+            ${phase("1", "UFO Base MVP", "4 капсулы, один участок, digital check-in")}
+            ${phase("2", "Retreat Upgrade", "hot tubs, lighting, wellness, creator packages")}
+            ${phase("3", "Second site", "Big Island как проверенная география")}
+            ${phase("4", "UFO Network", "другие зоны и autonomous future retreats")}
+          </div>
+          ${num("19")}
+        `),
+        right: page("dark-page", `
+          <div class="folio-tag">Validation</div>
+          <div class="kicker">Risks</div>
+          <h2>Риски подаются как pre-launch checklist.</h2>
+          <div class="risk-grid">
+            ${["zoning и STVR eligibility", "permits и building approvals", "compliance капсул требованиям США/Hawaii", "доставка, разгрузка, кран", "site prep cost", "lava / flood / insurance", "влажность, corrosion, mold", "septic feasibility", "реальный ADR и occupancy", "local operations partner"].map(r => `<span>${r}</span>`).join("")}
+          </div>
+          <p class="caption" style="margin-top:34px; color:var(--gold)">No land purchase before: zoning + STVR + permits + delivery + engineering + operations validation.</p>
+          ${num("20")}
+        `)
+      },
+      {
+        left: page("image-page", `
+          <div class="cover-mark"><span>Mission Spread</span><span>Phase 1</span></div>
+          <div class="cover-hero"><img src="${src(project.images.hero)}" alt="UFO Retreat final hero"></div>
+          <div class="cover-copy">
+            <div class="kicker">Mission</div>
+            <h2>Запустить первый UFO Retreat как пилот автономного туристического продукта на Гавайях.</h2>
+            <div class="editorial-rule"></div>
+            <p class="lead">Цель Phase 1 — не построить идеальный resort, а доказать спрос, операционную модель и unit economics компактного eco-luxury retreat.</p>
+          </div>
+          ${num("21")}
+        `),
+        right: page("dark-page", `
+          <div class="folio-tag">Next Step</div>
+          <div class="kicker">Next Step</div>
+          <h2>Pilot first. Prove demand. Then scale the network.</h2>
+          <div class="toc-list" style="margin-top:58px">
+            ${toc("01", "Supplier due diligence", "M5 docs, warranty, US compatibility, shipping dimensions.")}
+            ${toc("02", "Land due diligence", "конкретный участок, zoning, STVR, lava/flood, septic.")}
+            ${toc("03", "Quotes", "logistics, crane, foundation, solar, water, insurance.")}
+            ${toc("04", "Financial model", "net OPEX, taxes, NOI и payback по сценариям.")}
+          </div>
+          <div class="brand-line">UFO Retreat · ${project.place} · ${project.year}</div>
+          ${num("22")}
+        `)
+      }
+    ];
+
+    const scrollArea = document.getElementById("magazineScroll");
+    const pageLibrary = document.getElementById("pageLibrary");
+    const book = document.getElementById("book");
+    const turningLayer = document.getElementById("turningLayer");
+    const turnFrontSheet = document.getElementById("turnFrontSheet");
+    const turnBackSheet = document.getElementById("turnBackSheet");
+    const progressBar = document.getElementById("progressBar");
+    const progressLabel = document.getElementById("progressLabel");
+
+    function src(path) {
+      return encodeURI(path);
+    }
+
+    function page(className, inner) {
+      return `<article class="page ${className}">${inner}</article>`;
+    }
+
+    function imagePage(image, caption, fit = "contain") {
+      return page("image-page", `
+        <div class="media ${fit === "cover" ? "cover" : ""}" style="position:absolute; inset:0; border:0">
+          <img src="${src(image)}" alt="${caption}">
+        </div>
+        <div class="image-caption-bar"><span>${caption}</span><span>UFO Retreat</span></div>
+      `);
+    }
+
+    function coverPage() {
+      return page("image-page", `
+        <div class="cover-mark"><span>Investor Pilot Catalog</span><span>${project.year}</span></div>
+        <div class="cover-hero"><img src="${src(project.images.hero)}" alt="UFO Retreat hero"></div>
+        <div class="cover-copy">
+          <h1>${project.title}</h1>
+          <p class="subtitle">${project.tagline}</p>
+          <div class="editorial-rule"></div>
+          <p class="intro">Пилотный eco-luxury retreat из 4 капсул M5 на Гавайях. Один участок 10-20 соток, автономная инженерия, premium compact stay.</p>
+        </div>
+        <div class="brand-line">${project.place} · Phase 1 Pilot</div>
+        ${num("01")}
+      `);
+    }
+
+    function toc(index, title, text) {
+      return `<div class="toc-item"><div class="toc-index">${index}</div><div><h3>${title}</h3><p class="muted">${text}</p></div></div>`;
+    }
+
+    function spec(label, value) {
+      return `<div class="spec-row"><div class="spec-label">${label}</div><div class="spec-value">${value}</div></div>`;
+    }
+
+    function mini(title, text) {
+      return `<div class="mini-card"><strong>${title}</strong><span>${text}</span></div>`;
+    }
+
+    function tech(image, title, text) {
+      return `<div class="tech-card"><div class="media"><img src="${src(image)}" alt="${title}"></div><div><h3>${title}</h3><p class="caption">${text}</p></div></div>`;
+    }
+
+    function scenario(s) {
+      return `<div class="scenario" style="--accent:${s.color}"><strong>${s.name}</strong><dl><div><dt>ADR</dt><dd>${s.adr}</dd></div><div><dt>Occupancy</dt><dd>${s.occupancy}</dd></div><div><dt>Gross revenue</dt><dd>${s.gross}</dd></div></dl></div>`;
+    }
+
+    function phase(step, title, text) {
+      return `<div class="phase-step" data-step="${step}"><h3>${title}</h3><p class="caption">${text}</p></div>`;
+    }
+
+    function num(value) {
+      return `<div class="page-number">${value}</div>`;
+    }
+
+    function buildLibrary() {
+      pageLibrary.innerHTML = spreads.map((spread, index) => `
+        <section class="spread" data-index="${index}">
+          <div class="left-page">${spread.left}</div>
+          <div class="right-page">${spread.right}</div>
+        </section>
+      `).join("");
+    }
+
+    function getSpread(index) {
+      return pageLibrary.querySelector(`.spread[data-index="${index}"]`);
+    }
+
+    function clonePage(spreadIndex, side) {
+      const source = getSpread(spreadIndex).querySelector(`.${side}-page`);
+      return source.firstElementChild.cloneNode(true);
+    }
+
+    function renderStatic(index) {
+      const spread = getSpread(index);
+      book.innerHTML = "";
+      const left = spread.querySelector(".left-page").firstElementChild.cloneNode(true);
+      const right = spread.querySelector(".right-page").firstElementChild.cloneNode(true);
+      left.classList.add("left-page");
+      right.classList.add("right-page");
+      book.append(left, right);
+      turningLayer.style.display = "none";
+    }
+
+    function renderTurning(current, next, local) {
+      book.innerHTML = "";
+      const left = clonePage(current, "left");
+      const right = clonePage(next, "right");
+      left.classList.add("left-page");
+      right.classList.add("right-page");
+      book.append(left, right);
+
+      turnFrontSheet.innerHTML = "";
+      turnBackSheet.innerHTML = "";
+      const front = clonePage(current, "right");
+      const back = clonePage(next, "left");
+      front.classList.add("right-page");
+      back.classList.add("left-page");
+      turnFrontSheet.append(front);
+      turnBackSheet.append(back);
+
+      const curve = Math.sin(local * Math.PI);
+      turningLayer.style.display = "block";
+      turningLayer.classList.toggle("turn-front", local < .5);
+      turningLayer.classList.toggle("turn-back", local >= .5);
+
+      if (local < .5) {
+        const phase = local / .5;
+        const rotation = -88 * easeOutCubic(phase);
+        turningLayer.style.transform = `rotateY(${rotation}deg) translateZ(${1 + curve * 16}px) skewY(${curve * -1.2}deg) scaleX(${1 - curve * .025})`;
+        turningLayer.style.setProperty("--fold-left", "-12px");
+      } else {
+        const phase = (local - .5) / .5;
+        const rotation = 88 * (1 - easeOutCubic(phase));
+        turningLayer.style.transform = `rotateY(${rotation}deg) translateZ(${1 + curve * 16}px) skewY(${curve * 1.2}deg) scaleX(${1 - curve * .025})`;
+        turningLayer.style.setProperty("--fold-left", "calc(100% - 34px)");
+      }
+
+      turningLayer.style.setProperty("--fold-light", String(.25 + curve * .55));
+    }
+
+    function easeOutCubic(value) {
+      return 1 - Math.pow(1 - value, 3);
+    }
+
+    let lastFrame = -1;
+
+    function update() {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      const totalTurns = spreads.length - 1;
+      const exact = progress * totalTurns;
+      const current = Math.min(totalTurns, Math.floor(exact));
+      const local = exact - current;
+      const frameKey = Math.round(exact * 1000);
+
+      if (frameKey === lastFrame) return;
+      lastFrame = frameKey;
+
+      progressBar.style.width = `${progress * 100}%`;
+      progressLabel.textContent = `UFO RETREAT · ${String(current + 1).padStart(2, "0")} / ${String(spreads.length).padStart(2, "0")}`;
+
+      if (current >= totalTurns || local < .025) {
+        turningLayer.classList.remove("turn-front", "turn-back");
+        renderStatic(current);
+      } else if (local > .975) {
+        turningLayer.classList.remove("turn-front", "turn-back");
+        renderStatic(current + 1);
+      } else {
+        renderTurning(current, current + 1, local);
+      }
+    }
+
+    function setScrollHeight() {
+      scrollArea.style.height = `${Math.max(2, spreads.length) * 115}vh`;
+      lastFrame = -1;
+      update();
+    }
+
+    buildLibrary();
+    setScrollHeight();
+    window.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener("resize", setScrollHeight);
+  </script>
+</body>
+</html>
