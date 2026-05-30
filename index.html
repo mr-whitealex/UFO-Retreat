@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UFO Retreat — Magazine Catalog</title>
+  <title>UFO Ретрит — журнал проекта</title>
   <style>
     :root {
       --paper: #eee6d7;
@@ -999,15 +999,15 @@
   <div id="pageLibrary" aria-hidden="true"></div>
   <div class="grain"></div>
   <div class="progress-ui">
-    <span id="progressLabel">UFO RETREAT · 01</span>
+    <span id="progressLabel">UFO РЕТРИТ · 01</span>
     <div class="progress-track"><div id="progressBar"></div></div>
   </div>
 
   <script>
     const project = {
-      title: "UFO Retreat",
+      title: "UFO Ретрит",
       year: "2026",
-      place: "Hawaii, O’ahu",
+      place: "Гавайи, Оаху",
       tagline: "Автономная база отдыха будущего",
       images: {
         hero: "assets/hero/m5-hero-hawaii.png",
@@ -1024,21 +1024,21 @@
         awgMarket250: "assets/awg/awg-250l.png"
       },
       capex: [
-        ["Блок", "Lean MVP", "Base", "Upper"],
+        ["Блок", "Минимум", "База", "Верхний сценарий"],
         ["4 капсулы M5", "$95k", "$95k", "$95k"],
         ["Логистика + порт", "$49k", "$70k", "$98k"],
         ["Фундаменты, кран, установка", "$35k", "$55k", "$75k"],
         ["Земля", "$125k", "$165k", "$225k"],
-        ["Solar + batteries", "$35k", "$55k", "$80k"],
-        ["Water + AWG + septic", "$43k", "$70k", "$115k"],
-        ["Permits, legal, engineering", "$20k", "$35k", "$60k"],
-        ["Furniture, decks, launch, contingency", "$68k", "$110k", "$170k"],
+        ["Солнечная энергия + батареи", "$35k", "$55k", "$80k"],
+        ["Вода + AWG + септик", "$43k", "$70k", "$115k"],
+        ["Разрешения, юристы, инженерия", "$20k", "$35k", "$60k"],
+        ["Мебель, террасы, запуск, резерв", "$68k", "$110k", "$170k"],
         ["Итого", "$470k", "$655k", "$918k"]
       ],
       revenue: [
-        { name: "Conservative", adr: "$225", occupancy: "40%", gross: "$131,400", color: "var(--red)" },
-        { name: "Base", adr: "$325", occupancy: "55%", gross: "$260,975", color: "var(--gold)" },
-        { name: "Premium", adr: "$450", occupancy: "65%", gross: "$427,050", color: "var(--green)" }
+        { name: "Осторожный", adr: "$225", occupancy: "40%", gross: "$131,400", color: "var(--red)" },
+        { name: "Базовый", adr: "$325", occupancy: "55%", gross: "$260,975", color: "var(--gold)" },
+        { name: "Премиальный", adr: "$450", occupancy: "65%", gross: "$427,050", color: "var(--green)" }
       ]
     };
 
@@ -1046,53 +1046,53 @@
       {
         left: coverPage(),
         right: page("dark-page", `
-          <div class="folio-tag">Opening Profile</div>
-          <div class="kicker">Profile</div>
+          <div class="folio-tag">Профиль проекта</div>
+          <div class="kicker">Профиль</div>
           <h2>Это не отель и не обычный Airbnb. Это опыт жизни в автономной капсуле будущего.</h2>
           <div class="editorial-rule"></div>
-          <p class="lead muted">Пилотный комплекс из 4 футуристичных M5 capsule houses на Hawaii / O’ahu: солнце, вода из воздуха и дождя, Starlink, океан и ощущение жизни на другой планете.</p>
+          <p class="lead muted">Пилотный комплекс из 4 футуристичных капсул M5 на Гавайях / Оаху: солнце, вода из воздуха и дождя, Starlink, океан и ощущение жизни на другой планете.</p>
           <div class="stat-strip">
             <div><strong>4</strong><span>капсулы M5</span></div>
             <div><strong>10-20</strong><span>соток под пилотный участок</span></div>
-            <div><strong>O’ahu</strong><span>приоритетная зона Hawaii</span></div>
+            <div><strong>Оаху</strong><span>приоритетная зона Гавайев</span></div>
           </div>
           <div class="toc-list">
-            ${toc("01", "Experience", "Компактный premium stay без классического ресепшена.")}
-            ${toc("02", "Product", "M5 Modular Capsule House и конструктивная логика.")}
-            ${toc("03", "Autonomy", "Solar, water, Starlink, AWG и Hydropanels.")}
-            ${toc("04", "Economics", "CAPEX, revenue scenarios и payback logic.")}
+            ${toc("01", "Опыт гостя", "Компактное премиальное проживание без классического ресепшена.")}
+            ${toc("02", "Продукт", "Модульная капсула M5 и конструктивная логика.")}
+            ${toc("03", "Автономность", "Солнце, вода, Starlink, AWG и гидропанели.")}
+            ${toc("04", "Экономика", "Инвестиции, сценарии выручки и логика окупаемости.")}
           </div>
           ${num("02")}
         `)
       },
       {
-        left: imagePage(project.images.interiorDay, "Реальные supplier-фото интерьера M5: кровать, lounge, панорамное остекление, рабочая зона.", "cover"),
+        left: imagePage(project.images.interiorDay, "Реальные фото интерьера M5 от поставщика: кровать, зона отдыха, панорамное остекление, рабочая зона.", "cover"),
         right: page("dark-page", `
-          <div class="folio-tag">Guest Experience</div>
-          <div class="kicker">Guest Experience</div>
-          <h2>Solar power. Water from air and rain. Starlink. Ocean view. Capsule living.</h2>
+          <div class="folio-tag">Опыт гостя</div>
+          <div class="kicker">Опыт гостя</div>
+          <h2>Солнечная энергия. Вода из воздуха и дождя. Starlink. Вид на океан. Жизнь в капсуле.</h2>
           <ul class="bullet-list">
-            <li>Полноценная кровать, ванная, мини-кухня и lounge-зона</li>
-            <li>Рабочее место, Starlink, кондиционер и self check-in</li>
-            <li>Private deck, outdoor seating, вечерняя подсветка и premium bedding</li>
-            <li>Digital guide и welcome kit вместо классического ресепшена</li>
+            <li>Полноценная кровать, ванная, мини-кухня и зона отдыха</li>
+            <li>Рабочее место, Starlink, кондиционер и самостоятельное заселение</li>
+            <li>Приватная терраса, уличная зона отдыха, вечерняя подсветка и премиальное постельное белье</li>
+            <li>Цифровой гид и приветственный набор вместо классического ресепшена</li>
           </ul>
-          <div class="media cover" style="height:28%; margin-top:clamp(28px,4vw,54px)"><img src="${src(project.images.interiorNight)}" alt="M5 night interior"></div>
-          <div class="caption">Supplier-фото M5. Финальная комплектация уточняется после запроса.</div>
+          <div class="media cover" style="height:28%; margin-top:clamp(28px,4vw,54px)"><img src="${src(project.images.interiorNight)}" alt="Ночной интерьер M5"></div>
+          <div class="caption">Фото M5 от поставщика. Финальная комплектация уточняется после запроса.</div>
           ${num("04")}
         `)
       },
       {
         left: page("cream-page", `
-          <div class="folio-tag">Product Sheet</div>
-          <div class="kicker">Product</div>
-          <h2>M5 Modular Capsule House</h2>
+          <div class="folio-tag">Карточка продукта</div>
+          <div class="kicker">Продукт</div>
+          <h2>Модульная капсула M5</h2>
           <div class="editorial-rule"></div>
-          <p class="lead muted">Компактный объект с готовой визуальной идентичностью: капсула сама становится hero asset проекта.</p>
+          <p class="lead muted">Компактный объект с готовой визуальной идентичностью: капсула сама становится главным визуальным активом проекта.</p>
           <div class="product-specs">
             ${spec("Размер", "7560 x 3600 x 3200 мм")}
             ${spec("Площадь", "27 м²")}
-            ${spec("Планировка", "1 bedroom / 1 bathroom")}
+            ${spec("Планировка", "1 спальня / 1 ванная")}
             ${spec("Вместимость", "2-4 гостя")}
             ${spec("Цена за 1", "$23,800")}
             ${spec("4 капсулы", "$95,200")}
@@ -1100,12 +1100,12 @@
           ${num("05")}
         `),
         right: page("cream-page", `
-          <div class="folio-tag">Supplier Evidence</div>
+          <div class="folio-tag">Материалы поставщика</div>
           <div class="image-stack">
-            <div class="media full-media"><img src="${src(project.images.m5Sheet)}" alt="M5 product sheet"></div>
+            <div class="media full-media"><img src="${src(project.images.m5Sheet)}" alt="Карточка продукта M5"></div>
             <div>
-              <h3>Реальный supplier sheet</h3>
-              <p class="caption">План, размеры, площадь, occupancy и визуальный вид M5. Важные цифры на сайте продублированы текстом, а не спрятаны внутри картинки.</p>
+              <h3>Реальная карточка поставщика</h3>
+              <p class="caption">План, размеры, площадь, вместимость и визуальный вид M5. Важные цифры на сайте продублированы текстом, а не спрятаны внутри картинки.</p>
             </div>
           </div>
           ${num("06")}
@@ -1113,121 +1113,121 @@
       },
       {
         left: page("dark-page", `
-          <div class="folio-tag">M5 System</div>
-          <div class="kicker">M5 System</div>
+          <div class="folio-tag">Система M5</div>
+          <div class="kicker">Система M5</div>
           <h2>Модульная конструкция снижает ощущение “идеи на салфетке”.</h2>
           <div class="editorial-rule"></div>
-          <p class="lead muted">У инвестора появляется proof object: видны оболочка, стекло, база, модули и заявленные эксплуатационные свойства.</p>
+          <p class="lead muted">У инвестора появляется предметное доказательство: видны оболочка, стекло, база, модули и заявленные эксплуатационные свойства.</p>
           <ul class="bullet-list">
-            <li>Aluminum plate / top module / wall module</li>
-            <li>Double-layer hollow LOW-E glass</li>
-            <li>Hot dip galvanized steel / SPC flooring</li>
-            <li>Quick installation, waterproof, wind and earthquake resistance</li>
+            <li>Алюминиевая панель, верхний модуль и стеновой модуль</li>
+            <li>Двухслойное пустотелое стекло LOW-E</li>
+            <li>Горячеоцинкованная сталь и SPC-покрытие пола</li>
+            <li>Быстрая установка, водостойкость, устойчивость к ветру и сейсмике</li>
           </ul>
           ${num("07")}
         `),
         right: page("cream-page", `
-          <div class="folio-tag">Assembly Logic</div>
-          <div class="media" style="height:66%"><img src="${src(project.images.m5Module)}" alt="M5 module system"></div>
+          <div class="folio-tag">Логика сборки</div>
+          <div class="media" style="height:66%"><img src="${src(project.images.m5Module)}" alt="Модульная система M5"></div>
           <div class="module-caption-grid">
-            ${mini("Envelope", "aluminum plate · wall module")}
-            ${mini("Glass", "double-layer LOW-E")}
-            ${mini("Base", "galvanized steel")}
-            ${mini("Claims", "quick install · waterproof")}
+            ${mini("Оболочка", "алюминиевая панель · стеновой модуль")}
+            ${mini("Стекло", "двухслойное LOW-E")}
+            ${mini("Основание", "оцинкованная сталь")}
+            ${mini("Свойства", "быстрая установка · водостойкость")}
           </div>
           ${num("08")}
         `)
       },
       {
         left: page("dark-page", `
-          <div class="folio-tag">Location</div>
-          <div class="kicker">Location Focus</div>
-          <h2>Hawaii / O’ahu — зона для пилота с природой, приватностью и более реалистичной стоимостью земли.</h2>
+          <div class="folio-tag">Локация</div>
+          <div class="kicker">Фокус локации</div>
+          <h2>Гавайи / Оаху — зона для пилота с природой, приватностью и более реалистичной стоимостью земли.</h2>
           <div class="product-specs">
-            ${spec("География", "Hawaii")}
-            ${spec("Приоритет", "O’ahu")}
+            ${spec("География", "Гавайи")}
+            ${spec("Приоритет", "Оаху")}
             ${spec("Участок", "10-20 соток под 4 капсулы")}
-            ${spec("Стратегия", "balanced view + legal safety")}
+            ${spec("Стратегия", "баланс вида, доступа и юридической безопасности")}
           </div>
           ${num("09")}
         `),
         right: page("cream-page", `
-          <div class="folio-tag">Land Strategy</div>
-          <div class="kicker">Land Strategy</div>
-          <h2>Покупка земли только после due diligence.</h2>
+          <div class="folio-tag">Стратегия земли</div>
+          <div class="kicker">Стратегия земли</div>
+          <h2>Покупка земли только после комплексной проверки.</h2>
           <ul class="bullet-list">
-            <li>zoning и short-term rental eligibility</li>
-            <li>road access, lava hazard, flood risk, уклон</li>
-            <li>septic feasibility, Starlink coverage, доставка и кран</li>
-            <li>insurance feasibility и требования Hawaii County</li>
+            <li>зонирование и возможность краткосрочной аренды</li>
+            <li>доступ по дороге, вулканические риски, риск затопления, уклон</li>
+            <li>возможность септика, покрытие Starlink, доставка и кран</li>
+            <li>возможность страхования и требования округа</li>
           </ul>
           <div class="module-caption-grid" style="grid-template-columns:repeat(3,1fr)">
-            ${mini("Lean", "$70k-125k")}
-            ${mini("Base", "$150k-175k")}
-            ${mini("Upper", "до $225k")}
+            ${mini("Минимум", "$70k-125k")}
+            ${mini("База", "$150k-175k")}
+            ${mini("Верхний", "до $225k")}
           </div>
           ${num("10")}
         `)
       },
       {
-        left: imagePage(project.images.hydropanelsField, "Hydropanels как proof point автономной водной концепции.", "cover"),
+        left: imagePage(project.images.hydropanelsField, "Гидропанели как доказательство автономной водной концепции.", "cover"),
         right: page("dark-page", `
-          <div class="folio-tag">Autonomy Stack</div>
-          <div class="kicker">Autonomy Stack</div>
+          <div class="folio-tag">Автономность</div>
+          <div class="kicker">Автономный контур</div>
           <h2>Автономность — не декор, а часть продукта и операционной устойчивости.</h2>
           <div class="product-specs">
-            ${spec("Energy", "solar panels · batteries · inverter")}
-            ${spec("Connection", "Starlink · smart locks · monitoring")}
-            ${spec("Water", "rainwater · filtration · UV · AWG")}
-            ${spec("Wastewater", "septic / wastewater system")}
-            ${spec("Service", "storage · tools · backup systems")}
+            ${spec("Энергия", "солнечные панели · батареи · инвертор")}
+            ${spec("Связь", "Starlink · умные замки · мониторинг")}
+            ${spec("Вода", "дождевая вода · фильтрация · УФ · AWG")}
+            ${spec("Стоки", "септик / система очистки")}
+            ${spec("Сервис", "склад · инструменты · резервные системы")}
           </div>
           ${num("12")}
         `)
       },
       {
         left: page("dark-page", `
-          <div class="folio-tag">Water Tech</div>
-          <div class="kicker">Water Tech Options</div>
-          <h2>AWG и Hydropanels можно использовать как инженерный слой и как маркетинговый proof point.</h2>
+          <div class="folio-tag">Водные технологии</div>
+          <div class="kicker">Водные решения</div>
+          <h2>AWG и гидропанели можно использовать как инженерный слой и как маркетинговое доказательство автономности.</h2>
           <div class="editorial-rule"></div>
-          <p class="lead muted">Это не финальная спецификация, а shortlist технологий для supplier due diligence: стоимость, потребление, сервис, доставка, совместимость с Hawaii conditions.</p>
+          <p class="lead muted">Это не финальная спецификация, а короткий список технологий для проверки поставщиков: стоимость, потребление, сервис, доставка и совместимость с условиями Гавайев.</p>
           ${num("13")}
         `),
         right: page("cream-page", `
-          <div class="folio-tag">Technology Evidence</div>
+          <div class="folio-tag">Технологические доказательства</div>
           <div class="tech-grid">
-            ${tech(project.images.hydropanelTech, "Hydropanels", "water vapor from air via solar-powered panels")}
-            ${tech(project.images.awg1000, "WaterCube 1000", "large-scale atmospheric water option")}
-            ${tech(project.images.awgMarket1000, "AWG quotes", "supplier / marketplace price evidence")}
-            ${tech(project.images.hydropanelRooftop, "Rooftop hydropanel", "compact install reference")}
+            ${tech(project.images.hydropanelTech, "Гидропанели", "водяной пар из воздуха через панели с солнечным питанием")}
+            ${tech(project.images.awg1000, "Водный куб 1000", "крупная система получения воды из воздуха")}
+            ${tech(project.images.awgMarket1000, "Цены AWG", "ориентиры стоимости от поставщиков и маркетплейсов")}
+            ${tech(project.images.hydropanelRooftop, "Крышная гидропанель", "пример компактной установки")}
           </div>
           ${num("14")}
         `)
       },
       {
         left: page("dark-page", `
-          <div class="folio-tag">Audience</div>
-          <div class="kicker">Guest Profile</div>
+          <div class="folio-tag">Аудитория</div>
+          <div class="kicker">Профиль гостя</div>
           <h2>Целевая аудитория платит за приватное футуристичное проживание, которое хочется пережить и показать.</h2>
           <div class="module-caption-grid" style="grid-template-columns:repeat(2,1fr); margin-top:clamp(36px,5vw,68px)">
-            ${mini("Digital nomads", "работа, интернет, автономность")}
-            ${mini("Couples", "privacy, view, premium compact stay")}
-            ${mini("Creators", "визуальный контент и необычная локация")}
-            ${mini("Premium tourists", "новый формат вместо стандартного resort")}
+            ${mini("Цифровые кочевники", "работа, интернет, автономность")}
+            ${mini("Пары", "приватность, вид, премиальное компактное проживание")}
+            ${mini("Креаторы", "визуальный контент и необычная локация")}
+            ${mini("Премиальные туристы", "новый формат вместо стандартного курорта")}
           </div>
           ${num("15")}
         `),
         right: page("dark-page", `
-          <div class="folio-tag">Operations</div>
-          <div class="kicker">Operating Model</div>
-          <h2>Hybrid model: стратегический контроль у команды проекта, ежедневная физическая операционка — у local partner.</h2>
+          <div class="folio-tag">Операционная модель</div>
+          <div class="kicker">Операционная модель</div>
+          <h2>Гибридная модель: стратегический контроль у команды проекта, ежедневная физическая операционка — у локального партнера.</h2>
           <div class="module-caption-grid" style="grid-template-columns:repeat(2,1fr); margin-top:clamp(34px,5vw,62px)">
-            ${mini("Команда проекта", "бренд · закупка · pricing · marketing · investor control")}
-            ${mini("Local operations", "cleaning · inspection · maintenance · emergency contact")}
+            ${mini("Команда проекта", "бренд · закупка · ценообразование · маркетинг · контроль инвестора")}
+            ${mini("Локальные операции", "уборка · проверка · обслуживание · экстренный контакт")}
           </div>
           <ul class="bullet-list">
-            <li>Airbnb / Booking / listing management остается централизованным</li>
+            <li>Airbnb / Booking / управление объявлениями остается централизованным</li>
             <li>Уборка, проверка и расходники закрываются локальным партнером</li>
           </ul>
           ${num("16")}
@@ -1235,72 +1235,72 @@
       },
       {
         left: page("dark-page", `
-          <div class="folio-tag">Capital Plan</div>
-          <div class="kicker">CAPEX</div>
-          <h2>Phase 1 можно приблизить к $500k только при дисциплине по земле и engineering scope.</h2>
+          <div class="folio-tag">План капитала</div>
+          <div class="kicker">Инвестиции</div>
+          <h2>Первую фазу можно приблизить к $500k только при дисциплине по земле и инженерному объему.</h2>
           <div class="capex-table">
             ${project.capex.map(row => `<div class="capex-row">${row.map(cell => `<span>${cell}</span>`).join("")}</div>`).join("")}
           </div>
           ${num("17")}
         `),
         right: page("dark-page", `
-          <div class="folio-tag">Revenue Logic</div>
-          <div class="kicker">Revenue Scenarios</div>
+          <div class="folio-tag">Логика выручки</div>
+          <div class="kicker">Сценарии выручки</div>
           <h2>Показываем диапазон реалистичных результатов, а не обещание доходности.</h2>
           <div class="scenario-grid">
             ${project.revenue.map(s => scenario(s)).join("")}
           </div>
-          <p class="caption" style="margin-top:32px">Формула: ADR x 365 x occupancy x 4 капсулы.</p>
+          <p class="caption" style="margin-top:32px">Формула: средняя цена за ночь × 365 × загрузка × 4 капсулы.</p>
           ${num("18")}
         `)
       },
       {
         left: page("dark-page", `
-          <div class="folio-tag">Roadmap</div>
-          <div class="kicker">Phases</div>
-          <h2>Сначала доказать спрос, затем усиливать ADR и масштабировать сеть.</h2>
+          <div class="folio-tag">Дорожная карта</div>
+          <div class="kicker">Фазы</div>
+          <h2>Сначала доказать спрос, затем усиливать среднюю цену за ночь и масштабировать сеть.</h2>
           <div class="phase-line">
-            ${phase("1", "UFO Base MVP", "4 капсулы, один участок, digital check-in")}
-            ${phase("2", "Retreat Upgrade", "hot tubs, lighting, wellness, creator packages")}
-            ${phase("3", "Second site", "Big Island как проверенная география")}
-            ${phase("4", "UFO Network", "другие зоны и autonomous future retreats")}
+            ${phase("1", "Базовый пилот UFO", "4 капсулы, один участок, цифровое заселение")}
+            ${phase("2", "Усиление ретрита", "купели, свет, оздоровительные практики, пакеты для креаторов")}
+            ${phase("3", "Второй участок", "Оаху как проверенная география")}
+            ${phase("4", "Сеть UFO", "другие зоны и автономные ретриты будущего")}
           </div>
           ${num("19")}
         `),
         right: page("dark-page", `
-          <div class="folio-tag">Validation</div>
-          <div class="kicker">Risks</div>
-          <h2>Риски подаются как pre-launch checklist.</h2>
+          <div class="folio-tag">Проверка</div>
+          <div class="kicker">Риски</div>
+          <h2>Риски подаются как чек-лист перед запуском.</h2>
           <div class="risk-grid">
-            ${["zoning и STVR eligibility", "permits и building approvals", "compliance капсул требованиям США/Hawaii", "доставка, разгрузка, кран", "site prep cost", "lava / flood / insurance", "влажность, corrosion, mold", "septic feasibility", "реальный ADR и occupancy", "local operations partner"].map(r => `<span>${r}</span>`).join("")}
+            ${["зонирование и право краткосрочной аренды", "разрешения и строительные согласования", "соответствие капсул требованиям США и Гавайев", "доставка, разгрузка, кран", "стоимость подготовки участка", "лава / затопление / страхование", "влажность, коррозия, плесень", "возможность септика", "реальная цена за ночь и загрузка", "локальный операционный партнер"].map(r => `<span>${r}</span>`).join("")}
           </div>
-          <p class="caption" style="margin-top:34px; color:var(--gold)">No land purchase before: zoning + STVR + permits + delivery + engineering + operations validation.</p>
+          <p class="caption" style="margin-top:34px; color:var(--gold)">Покупка земли только после проверки: зонирование, краткосрочная аренда, разрешения, доставка, инженерия и операционная модель.</p>
           ${num("20")}
         `)
       },
       {
         left: page("image-page", `
-          <div class="cover-mark"><span>Mission Spread</span><span>Phase 1</span></div>
-          <div class="cover-hero"><img src="${src(project.images.hero)}" alt="UFO Retreat final hero"></div>
+          <div class="cover-mark"><span>Финальный разворот</span><span>Фаза 1</span></div>
+          <div class="cover-hero"><img src="${src(project.images.hero)}" alt="Финальный визуал UFO Ретрит"></div>
           <div class="cover-copy">
-            <div class="kicker">Mission</div>
-            <h2>Запустить первый UFO Retreat как пилот автономного туристического продукта на Гавайях.</h2>
+            <div class="kicker">Миссия</div>
+            <h2>Запустить первый UFO Ретрит как пилот автономного туристического продукта на Гавайях.</h2>
             <div class="editorial-rule"></div>
-            <p class="lead">Цель Phase 1 — не построить идеальный resort, а доказать спрос, операционную модель и unit economics компактного eco-luxury retreat.</p>
+            <p class="lead">Цель первой фазы — не построить идеальный курорт, а доказать спрос, операционную модель и экономику компактного автономного премиального ретрита.</p>
           </div>
           ${num("21")}
         `),
         right: page("dark-page", `
-          <div class="folio-tag">Next Step</div>
-          <div class="kicker">Next Step</div>
-          <h2>Pilot first. Prove demand. Then scale the network.</h2>
+          <div class="folio-tag">Следующий шаг</div>
+          <div class="kicker">Следующий шаг</div>
+          <h2>Сначала пилот. Затем доказанный спрос. Потом масштабирование сети.</h2>
           <div class="toc-list" style="margin-top:58px">
-            ${toc("01", "Supplier due diligence", "M5 docs, warranty, US compatibility, shipping dimensions.")}
-            ${toc("02", "Land due diligence", "конкретный участок, zoning, STVR, lava/flood, septic.")}
-            ${toc("03", "Quotes", "logistics, crane, foundation, solar, water, insurance.")}
-            ${toc("04", "Financial model", "net OPEX, taxes, NOI и payback по сценариям.")}
+            ${toc("01", "Проверка поставщика", "документы M5, гарантия, совместимость с США, размеры для доставки.")}
+            ${toc("02", "Проверка участка", "конкретная земля, зонирование, краткосрочная аренда, лава/затопление, септик.")}
+            ${toc("03", "Коммерческие предложения", "логистика, кран, фундамент, солнце, вода, страхование.")}
+            ${toc("04", "Финансовая модель", "чистые расходы, налоги, операционная прибыль и окупаемость по сценариям.")}
           </div>
-          <div class="brand-line">UFO Retreat · ${project.place} · ${project.year}</div>
+          <div class="brand-line">UFO Ретрит · ${project.place} · ${project.year}</div>
           ${num("22")}
         `)
       }
@@ -1328,21 +1328,21 @@
         <div class="media ${fit === "cover" ? "cover" : ""}" style="position:absolute; inset:0; border:0">
           <img src="${src(image)}" alt="${caption}">
         </div>
-        <div class="image-caption-bar"><span>${caption}</span><span>UFO Retreat</span></div>
+        <div class="image-caption-bar"><span>${caption}</span><span>UFO Ретрит</span></div>
       `);
     }
 
     function coverPage() {
       return page("image-page", `
-        <div class="cover-mark"><span>Investor Pilot Catalog</span><span>${project.year}</span></div>
-        <div class="cover-hero"><img src="${src(project.images.hero)}" alt="UFO Retreat hero"></div>
+        <div class="cover-mark"><span>Каталог пилотного проекта</span><span>${project.year}</span></div>
+        <div class="cover-hero"><img src="${src(project.images.hero)}" alt="Главный визуал UFO Ретрит"></div>
         <div class="cover-copy">
           <h1>${project.title}</h1>
           <p class="subtitle">${project.tagline}</p>
           <div class="editorial-rule"></div>
-          <p class="intro">Пилотный eco-luxury retreat из 4 капсул M5 на Гавайях. Один участок 10-20 соток, автономная инженерия, premium compact stay.</p>
+          <p class="intro">Пилотный автономный премиальный ретрит из 4 капсул M5 на Гавайях. Один участок 10-20 соток, автономная инженерия, компактное премиальное проживание.</p>
         </div>
-        <div class="brand-line">${project.place} · Phase 1 Pilot</div>
+        <div class="brand-line">${project.place} · Пилот первой фазы</div>
         ${num("01")}
       `);
     }
@@ -1364,7 +1364,7 @@
     }
 
     function scenario(s) {
-      return `<div class="scenario" style="--accent:${s.color}"><strong>${s.name}</strong><dl><div><dt>ADR</dt><dd>${s.adr}</dd></div><div><dt>Occupancy</dt><dd>${s.occupancy}</dd></div><div><dt>Gross revenue</dt><dd>${s.gross}</dd></div></dl></div>`;
+      return `<div class="scenario" style="--accent:${s.color}"><strong>${s.name}</strong><dl><div><dt>Цена за ночь</dt><dd>${s.adr}</dd></div><div><dt>Загрузка</dt><dd>${s.occupancy}</dd></div><div><dt>Валовая выручка</dt><dd>${s.gross}</dd></div></dl></div>`;
     }
 
     function phase(step, title, text) {
@@ -1460,7 +1460,7 @@
       lastFrame = frameKey;
 
       progressBar.style.width = `${progress * 100}%`;
-      progressLabel.textContent = `UFO RETREAT · ${String(current + 1).padStart(2, "0")} / ${String(spreads.length).padStart(2, "0")}`;
+      progressLabel.textContent = `UFO РЕТРИТ · ${String(current + 1).padStart(2, "0")} / ${String(spreads.length).padStart(2, "0")}`;
 
       if (current >= totalTurns || local < .025) {
         turningLayer.classList.remove("turn-front", "turn-back");
